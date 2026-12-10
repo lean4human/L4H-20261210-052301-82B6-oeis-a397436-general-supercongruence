@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domains admit r = 1 and M = 1. A tuple entry can be negative or zero, and n = 0 is defined.",
+      "clause": "parameters-and-domain",
+      "conclusion": "The same tuple, cutoff multiplier and factor count define both values of u in the requested congruence.",
+      "definitions": "A tuple of r signed integers is encoded as m : Fin r → ℤ. The sum function takes M and n in ℕ and returns an integer.",
+      "dependencies": "Lean uses natural numbers and their order for the cutoff and factor count, and Fin r and ℤ for the parameter function.",
+      "hypotheses": "The guards 0 < r and 0 < M express the source positivity conditions. The tuple components run through all of ℤ.",
+      "nonvacuity": "The tuple of length one with sole entry 1 and cutoff multiplier M = 1 satisfies all parameter guards, with p = 5 available.",
+      "quantifiers": "The positive factor count r, positive cutoff multiplier M and every integer r-tuple are universally quantified. The index n is an argument of the sum function.",
+      "scope_and_credit": "This parameter clause is the general item 3 of OEIS revision 44. Peter Bala is credited as the entry author in the %A field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes k = 0 and k = Mn. When n = 0 the range is a singleton and the product of the k = 0 factors is one.",
+      "clause": "inclusive-product-sum",
+      "conclusion": "The integer returned by productSum is the truncated product sum u evaluated at the two prime-power arguments used by the target.",
+      "definitions": "The Lean sum uses range (M * n + 1), and the product runs over Fin r with factor Ring.choose (m i * (n : ℤ)) k.",
+      "dependencies": "The encoding uses Mathlib Finset.range, a finite product indexed by Fin r, and Ring.choose on ℤ.",
+      "hypotheses": "The cutoff bound Mn is a natural number. The sign of a coefficient’s upper argument comes from the arbitrary signed tuple.",
+      "nonvacuity": "The range has M * n + 1 elements, at least one for every permitted argument. A positive r also supplies at least one factor.",
+      "quantifiers": "For each admissible tuple and each nonnegative n, the sum ranges over k from 0 through Mn and the product ranges over all r indices.",
+      "scope_and_credit": "This definition comes from OEIS %C item 3. The fixed sequence data in %N and %F describe the particular tuple cited there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative upper argument is allowed even at k = 0. For a nonnegative upper argument the coefficient vanishes beyond that argument.",
+      "clause": "signed-binomial",
+      "conclusion": "Each factor has upper argument mᵢn and common lower index k, as required by the defining formula for u.",
+      "definitions": "Ring.choose on the integers gives the generalized coefficient described by the falling product divided by k factorial, with value one at k = 0.",
+      "dependencies": "Mathlib supplies Ring.choose for ℤ. The natural-cast bridge used for the upstream witness specializes this same operation at nonnegative arguments.",
+      "hypotheses": "The factorial expression applies for positive k, and the k = 0 convention covers the lower endpoint. Integer multiplication preserves the sign of mᵢ when n is positive.",
+      "nonvacuity": "A negative parameter with positive n yields a genuine signed upper argument. The k = 0 coefficient is defined for every such input.",
+      "quantifiers": "The upper coefficient argument can be any integer, and k takes natural-number values in the sum.",
+      "scope_and_credit": "The falling-product wording explains the signed binomial notation used by item 3 and illustrated by the negative arguments in the %F entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards include the lowest prime p = 5, the smallest positive r and M, and the indices k = 0 and k = Mn.",
+      "clause": "hypotheses-and-endpoints",
+      "conclusion": "With these hypotheses the positive divisibility condition is required at the two successive prime-power inputs in the theorem.",
+      "definitions": "Both positivity guards use the order on ℕ, m maps to ℤ, and primality is the predicate Nat.Prime.",
+      "dependencies": "Mathlib provides Nat.Prime and the finite range. The positive r guard makes the natural predecessor r − 1 agree with the source exponent.",
+      "hypotheses": "The target requires 0 < r, 0 < M, Nat.Prime p and 5 ≤ p. Its sum definition includes the two stated endpoints.",
+      "nonvacuity": "The tuple r = M = 1, m₁ = 1 and p = 5 is admissible, including the boundary values of the factor count and prime.",
+      "quantifiers": "The assumptions apply under the universal quantifiers for r, the tuple, M and p. Fin r enumerates the r parameter positions.",
+      "scope_and_credit": "The assumptions are those of the unrestricted third conjecture. Items 1 and 2 have their own domains and compare values of the sequence a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the lower input is p^0 = 1 and the modulus is p^3. At p = 5 the lower prime bound holds inclusively.",
+      "clause": "universal-supercongruence",
+      "conclusion": "The frozen target is the positive universal congruence asked in item 3. The pinned theorem result proves the negation of its matching claim.",
+      "definitions": "The target expresses integer congruence by divisibility of u(p^r) minus u(p^(r−1)) by the integer power p^(3r).",
+      "dependencies": "The target uses natural powers for the inputs and integer powers for the modulus. The upstream claim has the same quantifiers, range, signed coefficients and divisibility.",
+      "hypotheses": "The universal statement assumes a prime p at least five and positive r and M, with no sign guard on the parameter tuple.",
+      "nonvacuity": "The admissible r = M = 1, m₁ = 1, p = 5 instance in the fixed declaration shows the quantified hypotheses are simultaneously satisfiable.",
+      "quantifiers": "For every positive r, every r-tuple of integers, every positive M and every qualifying prime p, the same r governs the two inputs and the modulus.",
+      "scope_and_credit": "The conjecture is OEIS revision 44, %C item 3. Its entry is credited to Peter Bala, and the complete formal refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "483dc77a1e99fe1eb7f3759ed9eae44587c21c9ee15f5e4c623cbb22332ad742",
+  "repository": "lean4human/L4H-20261210-052301-82B6-oeis-a397436-general-supercongruence",
+  "reviewer_operation": "site-review-qoHkbzmh4oJSSjz8tVn4-5OSAvv9NF-6-OnSj0BkU5U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the definitions, signed coefficient convention, all quantified parameters and guards, the inclusive endpoints and the positive congruence of OEIS A397436 revision 44, %C item 3. The English README and Chinese publication fields agree on every mathematical condition. The nearby sequence specialization identifies a particular u, and the preceding numbered conjectures have their own coordinates. The upstream result negates the full matching universal assertion.",
+  "source_digest": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213",
+  "target_id": "proposition"
+}

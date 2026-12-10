@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r$ and $M$ be positive integers and let $m_1,\\ldots,m_r$ be arbitrary integers. For every nonnegative integer $n$, define",
+      "id": "parameters-and-domain",
+      "lean_fragment": "noncomputable def A397436.productSum {r : ℕ} (m : Fin r → ℤ) (M n : ℕ) : ℤ :=\n  ∑ k ∈ range (M * n + 1), ∏ i : Fin r, Ring.choose (m i * (n : ℤ)) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 0 < r → ∀ (m : Fin r → ℤ) (M : ℕ), 0 < M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(n)=\\sum_{k=0}^{Mn}\\prod_{i=1}^{r}\\binom{m_i n}{k}.",
+      "id": "inclusive-product-sum",
+      "lean_fragment": "noncomputable def A397436.productSum {r : ℕ} (m : Fin r → ℤ) (M n : ℕ) : ℤ :=\n  ∑ k ∈ range (M * n + 1), ∏ i : Fin r, Ring.choose (m i * (n : ℤ)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in\\mathbb Z$, use the generalized binomial coefficient $\\binom{x}{0}=1$ and $\\binom{x}{k}=x(x-1)\\cdots(x-k+1)/k!$ for $k\\ge 1$.",
+      "id": "signed-binomial",
+      "lean_fragment": "  ∑ k ∈ range (M * n + 1), ∏ i : Fin r, Ring.choose (m i * (n : ℤ)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$r,M\\ge 1$ are integers, $m_i\\in\\mathbb Z$ for $1\\le i\\le r$, and $p\\ge 5$ is prime. The sum includes both $k=0$ and $k=Mn$.",
+      "id": "hypotheses-and-endpoints",
+      "lean_fragment": "noncomputable def A397436.productSum {r : ℕ} (m : Fin r → ℤ) (M n : ℕ) : ℤ :=\n  ∑ k ∈ range (M * n + 1), ∏ i : Fin r, Ring.choose (m i * (n : ℤ)) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 0 < r → ∀ (m : Fin r → ℤ) (M : ℕ), 0 < M →\n    ∀ (p : ℕ), Nat.Prime p → 5 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the supercongruence\n$$\nu(p^r)\\equiv u(p^{r-1})\\pmod{p^{3r}}\n$$\nhold for every prime $p\\ge 5$ and every choice of $r,M,m_1,\\ldots,m_r$ as above? The same $r$ counts the factors and determines the powers of $p$.",
+      "id": "universal-supercongruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 0 < r → ∀ (m : Fin r → ℤ) (M : ℕ), 0 < M →\n    ∀ (p : ℕ), Nat.Prime p → 5 ≤ p →\n      (p : ℤ) ^ (3 * r) ∣\n        A397436.productSum m M (p ^ r) - A397436.productSum m M (p ^ (r - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen formalization encodes the inclusive sum and its unrestricted signed parameters. It provides the exact positive proposition whose negation is the type of the cited upstream result after unfolding.",
+      "credit": "OEIS A397436 revision 44 lists the conjecture in COMMENTS item 3 and credits Peter Bala as entry author in %A. The TrureTuring declaration result supplies the complete formal refutation.",
+      "motivation": "The conjecture asks whether a uniform power of a prime divides the difference of successive prime-power values for all signed integer tuples in a truncated binomial product sum.",
+      "statement": "Let $r$ and $M$ be positive integers and let $m_1,\\ldots,m_r$ be arbitrary integers. For every nonnegative integer $n$, define\n$$\nu(n)=\\sum_{k=0}^{Mn}\\prod_{i=1}^{r}\\binom{m_i n}{k}.\n$$\nFor $x\\in\\mathbb Z$, use the generalized binomial coefficient $\\binom{x}{0}=1$ and $\\binom{x}{k}=x(x-1)\\cdots(x-k+1)/k!$ for $k\\ge 1$.\n\nDoes the supercongruence\n$$\nu(p^r)\\equiv u(p^{r-1})\\pmod{p^{3r}}\n$$\nhold for every prime $p\\ge 5$ and every choice of $r,M,m_1,\\ldots,m_r$ as above? The same $r$ counts the factors and determines the powers of $p$.",
+      "title": "OEIS A397436 Conjecture 3 on the general binomial product supercongruence"
+    },
+    "zh": {
+      "contribution": "冻结目标把包含两端点的截断和、整数参数域及肯定的全称同余式写成 Lean 命题。上游声明的否定方向与目标展开后完全对应。",
+      "credit": "OEIS A397436 第 44 版在 %A 署名 Peter Bala 为条目作者，在 %C 第 3 条载有本猜想。完整形式化否证由 TrureTuring 的固定声明 result 给出。",
+      "motivation": "猜想询问对任意整数元组，广义二项式系数乘积的截断和在两个相邻素数幂处的差值，是否总能被指定的素数幂整除。",
+      "statement": "设 $r$ 和 $M$ 为正整数，$m_1,\\ldots,m_r$ 为任意整数。对每个非负整数 $n$，定义\n$$\nu(n)=\\sum_{k=0}^{Mn}\\prod_{i=1}^{r}\\binom{m_i n}{k}.\n$$\n对 $x\\in\\mathbb Z$，采用广义二项式系数 $\\binom{x}{0}=1$，并在 $k\\ge 1$ 时令 $\\binom{x}{k}=x(x-1)\\cdots(x-k+1)/k!$。\n\n对每个素数 $p\\ge 5$ 及上述任意 $r,M,m_1,\\ldots,m_r$，是否都有超同余\n$$\nu(p^r)\\equiv u(p^{r-1})\\pmod{p^{3r}}\\,?\n$$\n这里的 $r$ 同时表示乘积的因子个数，并决定 $p$ 的各个指数。",
+      "title": "OEIS A397436 猜想 3（二项式系数乘积的一般超同余）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052301-82B6-oeis-a397436-general-supercongruence",
+  "review_scope": {
+    "boundary_cases": "The definition includes k = 0 and k = Mn, and n = 0 gives a singleton sum. The guards allow r = 1, M = 1 and p = 5. Positive r ensures the natural predecessor represents r − 1.",
+    "correspondence": {
+      "conclusion": "The required conclusion is u(p^r) congruent to u(p^(r−1)) modulo p^(3r), with the same r for the factor count and the prime powers.",
+      "correspondence": "Lean enumerates tuple positions by Fin r and summation indices by range (M * n + 1). It computes signed binomial factors using Ring.choose and expresses the congruence as integer divisibility.",
+      "definitions": "The sum includes both endpoints and has r product factors, each using an integer upper argument. The signed coefficients follow the generalized binomial convention given in the README.",
+      "hypotheses": "The factor count r and cutoff multiplier M are positive integers. Every tuple entry is an integer, and p is a prime at least five.",
+      "reviewer": "site-review-qoHkbzmh4oJSSjz8tVn4-5OSAvv9NF-6-OnSj0BkU5U",
+      "scope": "The target covers the unrestricted third conjecture. The first two conjectures retain separate coordinates for the fixed sequence a, and the TrureTuring refutation is attributed to the third conjecture.",
+      "source_statement": "OEIS A397436 revision 44, COMMENTS item 3, gives the general binomial product sum and asks for its universal supercongruence. The question wording in the README fixes the positive assertion for proof or disproof."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite ranges and products, Ring.choose on integers, and natural primality. The solution imports the TrureTuring module pinned separately by the full commit SHA.",
+    "domains": "The coefficient domain and sum codomain are ℤ. Lean uses ℕ for r, M, n, p and k, with the stated positivity and primality conditions. Fin r encodes precisely r factor positions.",
+    "nonvacuity": "An admissible instance is r = M = 1, m₁ = 1 and p = 5. The declared hypotheses therefore permit the instance cited in the pinned refutation.",
+    "preparer": "site-publication-ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
+    "reviewer": "site-review-qoHkbzmh4oJSSjz8tVn4-5OSAvv9NF-6-OnSj0BkU5U",
+    "source_sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213",
+    "target_digest": "ff30e54bf42e5cfe34558f7c29c430b90d0c35db1fb3ec78bf92685f652fe36f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A397436, revision 44, COMMENTS (%C), Conjecture 3, beginning “More generally, let m_1, ..., m_r be integers”.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Peter Bala as its author. TrureTuring refutes the full assertion in D5.S3.ArithSums.A397436GeneralSupercongruenceRefutation.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
+    "sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213"
+  },
+  "source_digest": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213",
+  "sources": {
+    "README.md": {
+      "sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nnoncomputable def A397436.productSum {r : ℕ} (m : Fin r → ℤ) (M n : ℕ) : ℤ :=\n  ∑ k ∈ range (M * n + 1), ∏ i : Fin r, Ring.choose (m i * (n : ℤ)) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 0 < r → ∀ (m : Fin r → ℤ) (M : ℕ), 0 < M →\n    ∀ (p : ℕ), Nat.Prime p → 5 ≤ p →\n      (p : ℤ) ^ (3 * r) ∣\n        A397436.productSum m M (p ^ r) - A397436.productSum m M (p ^ (r - 1))\n",
+    "state": "preparing",
+    "target_digest": "ff30e54bf42e5cfe34558f7c29c430b90d0c35db1fb3ec78bf92685f652fe36f"
+  },
+  "target_id": "proposition"
+}
