@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052301-82B6-oeis-a397436-general-supercongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $r$ and $M$ be positive integers and let $m_1,\\ldots,m_r$ be arbitrary integers. For every nonnegative integer $n$, define\n$$\nu(n)=\\sum_{k=0}^{Mn}\\prod_{i=1}^{r}\\binom{m_i n}{k}.\n$$\nFor $x\\in\\mathbb Z$, use the generalized binomial coefficient $\\binom{x}{0}=1$ and $\\binom{x}{k}=x(x-1)\\cdots(x-k+1)/k!$ for $k\\ge 1$.\n\nDoes the supercongruence\n$$\nu(p^r)\\equiv u(p^{r-1})\\pmod{p^{3r}}\n$$\nhold for every prime $p\\ge 5$ and every choice of $r,M,m_1,\\ldots,m_r$ as above? The same $r$ counts the factors and determines the powers of $p$.",
+          "title": "OEIS A397436 Conjecture 3 on the general binomial product supercongruence",
+          "value": "The conjecture asks how much divisibility persists between successive prime-power inputs for truncated products of generalized binomial coefficients with arbitrary integer parameters."
+        },
+        "zh": {
+          "statement": "设 $r$ 和 $M$ 为正整数，$m_1,\\ldots,m_r$ 为任意整数。对每个非负整数 $n$，定义\n$$\nu(n)=\\sum_{k=0}^{Mn}\\prod_{i=1}^{r}\\binom{m_i n}{k}.\n$$\n对 $x\\in\\mathbb Z$，采用广义二项式系数 $\\binom{x}{0}=1$，并在 $k\\ge 1$ 时令 $\\binom{x}{k}=x(x-1)\\cdots(x-k+1)/k!$。\n\n对每个素数 $p\\ge 5$ 及上述任意 $r,M,m_1,\\ldots,m_r$，是否都有超同余\n$$\nu(p^r)\\equiv u(p^{r-1})\\pmod{p^{3r}}\\,?\n$$\n这里的 $r$ 同时表示乘积的因子个数，并决定 $p$ 的各个指数。",
+          "title": "OEIS A397436 猜想 3（二项式系数乘积的一般超同余）",
+          "value": "这条猜想询问广义二项式系数乘积的截断和在相邻素数幂处的差值，是否对任意整参数都满足所给的整除性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "A397436, revision 44, COMMENTS (%C), Conjecture 3, beginning “More generally, let m_1, ..., m_r be integers”.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Peter Bala as its author. TrureTuring refutes the full assertion in D5.S3.ArithSums.A397436GeneralSupercongruenceRefutation.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
+        "sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213"
+      },
+      "state": "preparing",
+      "target_digest": "ff30e54bf42e5cfe34558f7c29c430b90d0c35db1fb3ec78bf92685f652fe36f"
+    }
+  }
 }
