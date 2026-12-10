@@ -24,6 +24,30 @@
           "value": "这条猜想询问广义二项式系数乘积的截断和在相邻素数幂处的差值，是否对任意整参数都满足所给的整除性。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes k = 0 and k = Mn, and n = 0 gives a singleton sum. The guards allow r = 1, M = 1 and p = 5. Positive r ensures the natural predecessor represents r − 1.",
+        "correspondence": {
+          "conclusion": "The required conclusion is u(p^r) congruent to u(p^(r−1)) modulo p^(3r), with the same r for the factor count and the prime powers.",
+          "correspondence": "Lean enumerates tuple positions by Fin r and summation indices by range (M * n + 1). It computes signed binomial factors using Ring.choose and expresses the congruence as integer divisibility.",
+          "definitions": "The sum includes both endpoints and has r product factors, each using an integer upper argument. The signed coefficients follow the generalized binomial convention given in the README.",
+          "hypotheses": "The factor count r and cutoff multiplier M are positive integers. Every tuple entry is an integer, and p is a prime at least five.",
+          "reviewer": "site-review-qoHkbzmh4oJSSjz8tVn4-5OSAvv9NF-6-OnSj0BkU5U",
+          "scope": "The target covers the unrestricted third conjecture. The first two conjectures retain separate coordinates for the fixed sequence a, and the TrureTuring refutation is attributed to the third conjecture.",
+          "source_statement": "OEIS A397436 revision 44, COMMENTS item 3, gives the general binomial product sum and asks for its universal supercongruence. The question wording in the README fixes the positive assertion for proof or disproof."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite ranges and products, Ring.choose on integers, and natural primality. The solution imports the TrureTuring module pinned separately by the full commit SHA.",
+        "domains": "The coefficient domain and sum codomain are ℤ. Lean uses ℕ for r, M, n, p and k, with the stated positivity and primality conditions. Fin r encodes precisely r factor positions.",
+        "evidence": {
+          "audit_sha256": "0b253e23588fb2062f0fca5572af11571176165ed980b22e898144c36aa81751",
+          "owner_pull_request": 1,
+          "proposal_sha256": "483dc77a1e99fe1eb7f3759ed9eae44587c21c9ee15f5e4c623cbb22332ad742"
+        },
+        "nonvacuity": "An admissible instance is r = M = 1, m₁ = 1 and p = 5. The declared hypotheses therefore permit the instance cited in the pinned refutation.",
+        "preparer": "site-publication-ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
+        "reviewer": "site-review-qoHkbzmh4oJSSjz8tVn4-5OSAvv9NF-6-OnSj0BkU5U",
+        "source_sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213",
+        "target_digest": "ff30e54bf42e5cfe34558f7c29c430b90d0c35db1fb3ec78bf92685f652fe36f"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "ecbb61afb5fb04c618497c2a140541beaf0a1b1c",
         "sha256": "5c943a7ce28083ca59417a9f2c8e8ef51cfc7d4edcbb5e52b99a49b1a72be213"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff30e54bf42e5cfe34558f7c29c430b90d0c35db1fb3ec78bf92685f652fe36f"
     }
   }
